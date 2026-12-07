@@ -1,0 +1,137 @@
+{
+  "generated_at": "2026-12-07T03:53:02.235642+00:00",
+  "dataset": "MovieLens + TMDB multimodal dataset",
+  "metrics": {
+    "movies_count": 2,
+    "ratings_count": 10,
+    "missing_values_movies": {
+      "tmdb_id": 0,
+      "imdb_id": 0,
+      "title": 0,
+      "release_date": 0,
+      "overview": 0,
+      "tagline": 0,
+      "poster_path": 0,
+      "runtime": 0,
+      "popularity": 0,
+      "vote_average": 0,
+      "vote_count": 0,
+      "original_language_raw": 0,
+      "original_language": 0,
+      "genres_tmdb": 0,
+      "keywords": 0,
+      "has_overview": 0,
+      "has_poster": 0,
+      "has_runtime": 0,
+      "movielens_id": 0,
+      "movielens_ids": 0,
+      "ml_title": 0,
+      "ml_year": 0,
+      "genres_ml": 0,
+      "n_ratings": 0,
+      "is_cold_start": 0,
+      "genres": 0,
+      "genre_action": 0,
+      "genre_adventure": 0,
+      "genre_animation": 0,
+      "genre_comedy": 0,
+      "genre_crime": 0,
+      "genre_documentary": 0,
+      "genre_drama": 0,
+      "genre_family": 0,
+      "genre_fantasy": 0,
+      "genre_history": 0,
+      "genre_horror": 0,
+      "genre_music": 0,
+      "genre_mystery": 0,
+      "genre_romance": 0,
+      "genre_science_fiction": 0,
+      "genre_tv_movie": 0,
+      "genre_thriller": 0,
+      "genre_war": 0,
+      "genre_western": 0,
+      "release_year": 0
+    },
+    "outliers_iqr": {
+      "runtime": 0,
+      "popularity": 0,
+      "vote_average": 0,
+      "vote_count": 0
+    },
+    "mean_genre_jaccard": 0.875,
+    "ratings_catalog_coverage_pct": 100.0
+  },
+  "summary": {
+    "total_checks": 13,
+    "passed": 13,
+    "failed": 0,
+    "success_rate": 100.0
+  },
+  "checks": [
+    {
+      "check": "movies_schema",
+      "status": "PASS",
+      "details": "Colonnes manquantes: []"
+    },
+    {
+      "check": "ratings_schema",
+      "status": "PASS",
+      "details": "Colonnes manquantes: []"
+    },
+    {
+      "check": "tmdb_id_valid",
+      "status": "PASS",
+      "details": "0 identifiants invalides"
+    },
+    {
+      "check": "duplicate_tmdb_ids",
+      "status": "PASS",
+      "details": "0 identifiants TMDB dupliqués"
+    },
+    {
+      "check": "overview_completeness",
+      "status": "PASS",
+      "details": "0 descriptions absentes"
+    },
+    {
+      "check": "poster_metadata_completeness",
+      "status": "PASS",
+      "details": "0 chemins de poster absents"
+    },
+    {
+      "check": "duplicate_movie_rows",
+      "status": "PASS",
+      "details": "0 lignes films dupliquées"
+    },
+    {
+      "check": "duplicate_rating_rows",
+      "status": "PASS",
+      "details": "0 lignes évaluations dupliquées"
+    },
+    {
+      "check": "rating_range",
+      "status": "PASS",
+      "details": "0 évaluations hors [0.5, 5]"
+    },
+    {
+      "check": "outlier_analysis",
+      "status": "PASS",
+      "details": "Nombre de valeurs atypiques par colonne: {'runtime': 0, 'popularity': 0, 'vote_average': 0, 'vote_count': 0}"
+    },
+    {
+      "check": "intermodal_consistency",
+      "status": "PASS",
+      "details": "overview flags: 0; poster flags: 0; year mismatches > 1 year: 0"
+    },
+    {
+      "check": "ratings_movie_references",
+      "status": "PASS",
+      "details": "2 références présentes, 0 absentes du catalogue échantillonné, couverture: 100.0%"
+    },
+    {
+      "check": "feature_leakage",
+      "status": "PASS",
+      "details": "Colonnes de comportement interdites dans movies.csv: []"
+    }
+  ]
+}

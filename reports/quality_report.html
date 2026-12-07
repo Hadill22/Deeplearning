@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Movie Recommendation - Data Quality Report</title>
+<style>
+body { font-family: Arial; margin: 35px; color: #222; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+th { background: #eee; }
+.PASS { color: green; font-weight: bold; }
+.FAIL { color: red; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Data Quality Report</h1>
+<p>Generated at: 2026-12-07T03:53:02.235642+00:00</p>
+<p>Films: 2 | Ratings: 10</p>
+<h2>Summary</h2>
+<p>Passed: 13 | Failed: 0 | Total: 13</p>
+<table>
+<tr><th>Check</th><th>Status</th><th>Details</th></tr>
+<tr><td>movies_schema</td><td>PASS</td><td>Colonnes manquantes: []</td></tr><tr><td>ratings_schema</td><td>PASS</td><td>Colonnes manquantes: []</td></tr><tr><td>tmdb_id_valid</td><td>PASS</td><td>0 identifiants invalides</td></tr><tr><td>duplicate_tmdb_ids</td><td>PASS</td><td>0 identifiants TMDB dupliqués</td></tr><tr><td>overview_completeness</td><td>PASS</td><td>0 descriptions absentes</td></tr><tr><td>poster_metadata_completeness</td><td>PASS</td><td>0 chemins de poster absents</td></tr><tr><td>duplicate_movie_rows</td><td>PASS</td><td>0 lignes films dupliquées</td></tr><tr><td>duplicate_rating_rows</td><td>PASS</td><td>0 lignes évaluations dupliquées</td></tr><tr><td>rating_range</td><td>PASS</td><td>0 évaluations hors [0.5, 5]</td></tr><tr><td>outlier_analysis</td><td>PASS</td><td>Nombre de valeurs atypiques par colonne: {&#x27;runtime&#x27;: 0, &#x27;popularity&#x27;: 0, &#x27;vote_average&#x27;: 0, &#x27;vote_count&#x27;: 0}</td></tr><tr><td>intermodal_consistency</td><td>PASS</td><td>overview flags: 0; poster flags: 0; year mismatches &gt; 1 year: 0</td></tr><tr><td>ratings_movie_references</td><td>PASS</td><td>2 références présentes, 0 absentes du catalogue échantillonné, couverture: 100.0%</td></tr><tr><td>feature_leakage</td><td>PASS</td><td>Colonnes de comportement interdites dans movies.csv: []</td></tr>
+</table>
+</body>
+</html>

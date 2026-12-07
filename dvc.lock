@@ -5,8 +5,8 @@ stages:
     deps:
     - path: 03_normalize.py
       hash: md5
-      md5: 881318045ddd3524f93907263d0cdbdb
-      size: 8674
+      md5: bb61739980f252c53e134dbab41e6c6f
+      size: 8980
     - path: data/raw/movielens
       hash: md5
       md5: a198eb6bf73c5d8793018cc04dad3574.dir
@@ -63,3 +63,24 @@ stages:
       md5: cad2b14d2c7a101ddc1795246ab99b2e.dir
       size: 1201585
       nfiles: 20
+  validate:
+    cmd: python 04_validate.py
+    deps:
+    - path: 04_validate.py
+      hash: md5
+      md5: 4f96b523ab38029a874e39f6169f0a86
+      size: 10976
+    - path: data/processed
+      hash: md5
+      md5: 0c90152ebc4d784a714804dfae0cba37.dir
+      size: 3011200
+      nfiles: 3
+    outs:
+    - path: reports/quality_report.html
+      hash: md5
+      md5: 0d9ced7c35c5977c92267ee5ae9c9fa9
+      size: 2078
+    - path: reports/quality_report.json
+      hash: md5
+      md5: 00b82cb6db5ac176793691bb7d93fbaa
+      size: 3572

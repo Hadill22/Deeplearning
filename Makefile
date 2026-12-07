@@ -9,3 +9,5 @@ cold_start:
 normalize:
 	python 03_normalize.py
 all: download collect cold_start normalize
+validate:
+	python 04_validate.py

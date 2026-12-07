@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  tests:
+  tests-and-quality:
     runs-on: ubuntu-latest
 
     steps:
@@ -23,5 +23,18 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run tests
+      - name: Run unit tests
         run: python -m pytest tests/ -v
+
+            - name: Run Data Quality validation
+        run: python 04_validate.py
+        env:
+          DATA_PROCESSED_DIR: tests/fixtures/processed
+
+      - name: Upload quality reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-quality-reports
+          path: reports/
+          if-no-files-found: warn
