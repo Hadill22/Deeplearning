@@ -33,3 +33,20 @@ Sorties : `data/raw/` (bronze), `data/processed/` (movies.parquet, ratings.parqu
 - Cold start : `--mode cold_start` + colonne `is_cold_start`
 
 Attribution : "This product uses the TMDB API but is not endorsed or certified by TMDB."
+## Tâche 3 — DataOps et fusion multimodale
+
+### DataOps
+- Pipeline automatisé avec DVC.
+- Validation de la qualité des données.
+- Tests automatisés avec Pytest.
+- Intégration continue avec GitHub Actions.
+- Rapports de qualité JSON et HTML.
+
+### Documentation
+- [Data Card](DATA_CARD.md)
+- [Multimodal Fusion Study](FUSION_STUDY.md)
+
+### Validation
+```bash
+python -m pytest tests/ -v
+python 04_validate.py
