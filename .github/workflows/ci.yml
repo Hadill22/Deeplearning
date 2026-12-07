@@ -26,7 +26,7 @@ jobs:
       - name: Run unit tests
         run: python -m pytest tests/ -v
 
-            - name: Run Data Quality validation
+      - name: Run Data Quality validation
         run: python 04_validate.py
         env:
           DATA_PROCESSED_DIR: tests/fixtures/processed
