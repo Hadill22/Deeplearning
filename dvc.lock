@@ -1,0 +1,65 @@
+schema: '2.0'
+stages:
+  normalize:
+    cmd: python 03_normalize.py
+    deps:
+    - path: 03_normalize.py
+      hash: md5
+      md5: 881318045ddd3524f93907263d0cdbdb
+      size: 8674
+    - path: data/raw/movielens
+      hash: md5
+      md5: a198eb6bf73c5d8793018cc04dad3574.dir
+      size: 4281618
+      nfiles: 7
+    - path: data/raw/tmdb
+      hash: md5
+      md5: cad2b14d2c7a101ddc1795246ab99b2e.dir
+      size: 1201585
+      nfiles: 20
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: 0c90152ebc4d784a714804dfae0cba37.dir
+      size: 3011200
+      nfiles: 3
+  download:
+    cmd: python 01_download_movielens.py
+    deps:
+    - path: 01_download_movielens.py
+      hash: md5
+      md5: a65c92629665afb4304cf72a937c62ac
+      size: 1907
+    - path: config.py
+      hash: md5
+      md5: e3a9389a37ab5d83edecc57a70e9b64d
+      size: 3090
+    outs:
+    - path: data/raw/movielens
+      hash: md5
+      md5: a198eb6bf73c5d8793018cc04dad3574.dir
+      size: 4281618
+      nfiles: 7
+  collect:
+    cmd: python 02_collect_tmdb.py
+    deps:
+    - path: 02_collect_tmdb.py
+      hash: md5
+      md5: 0b513c897bb68d8a5539f4d0ea19ff29
+      size: 8035
+    - path: data/raw/movielens
+      hash: md5
+      md5: a198eb6bf73c5d8793018cc04dad3574.dir
+      size: 4281618
+      nfiles: 7
+    outs:
+    - path: data/raw/posters
+      hash: md5
+      md5: 2a198adaae32a6166d25273a34cb40d5.dir
+      size: 680311
+      nfiles: 20
+    - path: data/raw/tmdb
+      hash: md5
+      md5: cad2b14d2c7a101ddc1795246ab99b2e.dir
+      size: 1201585
+      nfiles: 20
