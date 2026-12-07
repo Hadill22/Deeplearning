@@ -1,0 +1,25 @@
+schema: '2.0'
+stages:
+  normalize:
+    cmd: python 03_normalize.py
+    deps:
+    - path: 03_normalize.py
+      hash: md5
+      md5: 881318045ddd3524f93907263d0cdbdb
+      size: 8674
+    - path: data/raw/movielens
+      hash: md5
+      md5: a198eb6bf73c5d8793018cc04dad3574.dir
+      size: 4281618
+      nfiles: 7
+    - path: data/raw/tmdb
+      hash: md5
+      md5: cad2b14d2c7a101ddc1795246ab99b2e.dir
+      size: 1201585
+      nfiles: 20
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: 0c90152ebc4d784a714804dfae0cba37.dir
+      size: 3011200
+      nfiles: 3
